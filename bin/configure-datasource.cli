@@ -1,0 +1,19 @@
+# Run while WildFly is up.
+# Idempotent datasource setup for TASK4.
+# Requires PostgreSQL JDBC driver registered in WildFly as "postgresql".
+
+if (outcome != success) of /subsystem=datasources/data-source=Lab4DS:read-resource
+    data-source add \
+        --name=Lab4DS \
+        --jndi-name=java:jboss/datasources/Lab4DS \
+        --driver-name=postgresql \
+        --connection-url=jdbc:postgresql://${env.PG_HOST:127.0.0.1}:${env.PG_PORT:5432}/${env.PG_DB:lab4db} \
+        --user-name=${env.PG_USER:lab4} \
+        --password=${env.PG_PASSWORD:lab4} \
+        --use-ccm=false \
+        --min-pool-size=2 \
+        --max-pool-size=20 \
+        --enabled=true
+end-if
+
+/subsystem=datasources/data-source=Lab4DS:test-connection-in-pool

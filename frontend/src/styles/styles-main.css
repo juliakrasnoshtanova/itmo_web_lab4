@@ -1,0 +1,214 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fff;
+    color: #1f1f1f;
+}
+
+.page-wrapper {
+    max-width: 1124px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+}
+
+header.page-header {
+    text-align: center;
+    padding: 24px 0 16px;
+    font-family: cursive;
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+header.page-header h1,
+header.page-header h3 {
+    margin: 6px 0;
+}
+
+header.page-header::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 2px;
+    margin: 16px auto 0;
+    background: linear-gradient(90deg, transparent 0, #2c7aff 35%, #2c7aff 65%, transparent 100%);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.top-row {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.form-column {
+    width: 320px;
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-column form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+fieldset {
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+fieldset legend {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.text-input {
+    width: 100%;
+    font-size: 16px;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.p-autocomplete {
+    width: 100%;
+}
+
+.y-label {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.y-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.y-display {
+    font-variant-numeric: tabular-nums;
+}
+
+.submit-btn {
+    min-height: 44px;
+}
+
+.messages {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.messages.error {
+    background: #fdecec;
+    color: #a62d2d;
+    border: 1px solid #f5b5b5;
+}
+
+.canvas-wrapper {
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    padding: 12px;
+    background: #fff;
+    flex: 1 1 auto;
+    aspect-ratio: 1 / 1;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#plotCanvas {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+section {
+    margin-top: 8px;
+    width: 100%;
+}
+
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td {
+    text-align: center;
+}
+
+.hit-yes {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+.hit-no {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.back-link-wrap {
+    margin-top: 4px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: #2c7aff;
+    text-decoration: underline;
+    font-size: 15px;
+    padding: 0;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+button,
+a,
+input {
+    touch-action: manipulation;
+}
+
+@media (min-width: 861px) and (max-width: 1123px) {
+    .page-wrapper {
+        max-width: 980px;
+    }
+
+    .form-column {
+        width: 300px;
+        flex: 0 0 300px;
+    }
+}
+
+@media (max-width: 860px) {
+    .page-wrapper {
+        padding: 0 12px 24px;
+    }
+
+    header.page-header {
+        font-size: 18px;
+    }
+
+    .top-row {
+        flex-direction: column;
+    }
+
+    .form-column {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .canvas-wrapper {
+        width: 100%;
+        min-height: 280px;
+    }
+}
